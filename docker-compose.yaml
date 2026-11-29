@@ -12,6 +12,8 @@ services:
             - '9103'
         networks:
             - cinema-network
+        volumes:
+            - ../logs/notification:/var/log/services/notification
 networks:
     cinema-network:
         external: true
