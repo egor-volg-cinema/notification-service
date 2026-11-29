@@ -1,6 +1,5 @@
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
-import { MetricsModule } from '@observability/metrics/metrics.module'
 import { ObservabilityModule } from '@observability/observability.module'
 
 import configs from './config/configs'
@@ -19,7 +18,6 @@ import { NotificationsModule } from './modules/notifications/notifications.modul
 				'.env'
 			]
 		}),
-		MetricsModule,
 		ObservabilityModule,
 		NotificationsModule,
 		MailModule

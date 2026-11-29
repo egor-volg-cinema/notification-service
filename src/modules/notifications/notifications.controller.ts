@@ -22,7 +22,7 @@ export class NotificationsController {
 		@InjectMetric('rmq_events_total')
 		private readonly eventsTotal: Counter<string>
 	) {
-		this.SERVICE_NAME = 'notification-service'
+		this.SERVICE_NAME = 'notification'
 	}
 
 	@EventPattern('auth.otp.requested')

@@ -18,7 +18,7 @@ export class NotificationServiceMetricsInterceptor implements NestInterceptor {
 		@InjectMetric('rmq_requests_total')
 		private readonly counter: Counter<string>
 	) {
-		this.SERVICE_NAME = 'auth'
+		this.SERVICE_NAME = 'notification'
 	}
 
 	public intercept(
@@ -42,7 +42,7 @@ export class NotificationServiceMetricsInterceptor implements NestInterceptor {
 					this.counter.inc({
 						service: this.SERVICE_NAME,
 						method: handlerName,
-						status_code: 'OK'
+						status: 'OK'
 					})
 					endTimer()
 				},
@@ -51,7 +51,7 @@ export class NotificationServiceMetricsInterceptor implements NestInterceptor {
 					this.counter.inc({
 						service: this.SERVICE_NAME,
 						method: handlerName,
-						status_code: 'ERROR'
+						status: 'ERROR'
 					})
 					endTimer()
 				}

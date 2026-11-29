@@ -10,7 +10,8 @@ import {
 	imports: [
 		PrometheusModule.register({
 			path: '/metrics',
-			defaultMetrics: { enabled: true }
+			defaultMetrics: { enabled: true },
+			defaultLabels: { service: 'notification' }
 		})
 	],
 	providers: [
@@ -21,26 +22,26 @@ import {
 			buckets: [0.05, 0.1, 0.2, 0.5, 1, 2, 5]
 		}),
 		makeCounterProvider({
-			name: 'rmq_event_total',
+			name: 'rmq_events_total',
 			help: 'Total RMQ events processed',
-			labelNames: ['service', 'event', 'status_code']
+			labelNames: ['service', 'event', 'status']
 		}),
 		makeCounterProvider({
-			name: 'rmq_event_ack_total',
+			name: 'rmq_events_ack_total',
 			help: 'Total ACKed RMQ events',
 			labelNames: ['service', 'event']
 		}),
 		makeCounterProvider({
-			name: 'rmq_event_nack_total',
+			name: 'rmq_events_nack_total',
 			help: 'Total NACKed RMQ events',
 			labelNames: ['service', 'event']
 		})
 	],
 	exports: [
 		'PROM_METRIC_RMQ_EVENT_PROCESSING_DURATION_SECONDS',
-		'PROM_METRIC_RMQ_EVENT_TOTAL',
-		'PROM_METRIC_RMQ_EVENT_ACK_TOTAL',
-		'PROM_METRIC_RMQ_EVENT_NACK_TOTAL'
+		'PROM_METRIC_RMQ_EVENTS_TOTAL',
+		'PROM_METRIC_RMQ_EVENTS_ACK_TOTAL',
+		'PROM_METRIC_RMQ_EVENTS_NACK_TOTAL'
 	]
 })
 export class MetricsModule {}
