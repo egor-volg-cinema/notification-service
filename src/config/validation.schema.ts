@@ -8,6 +8,8 @@ export enum Environment {
 
 export default z.object({
 	NODE_ENV: z.enum(Environment).default(Environment.Dev),
+	JAEGER_URL: z.string().nonempty(),
+	JAEGER_PORT: z.string().nonempty(),
 	RMQ_URL: z.string().nonempty(),
 	RMQ_QUEUE: z.string().nonempty(),
 	SMTP_HOST: z.string().nonempty(),
